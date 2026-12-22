@@ -2,15 +2,15 @@ import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Bot, Send } from 'lucide-react';
 import { GoogleGenAI } from '@google/genai';
-import { LANGUAGES, LanguageKey } from '../constants';
+import { useContent, LanguageKey } from '../content';
 
 const API_KEY = process.env.GEMINI_API_KEY;
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 
 const SUGGESTIONS = ['SAP experience', 'Tech stack', 'Certifications', 'Why hire Ting?'];
 
-export default function AiChat({ language }: { language: LanguageKey }) {
-  const lang = LANGUAGES[language];
+export default function AiChat() {
+  const { lang, language } = useContent();
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState<Array<{ role: 'user' | 'ai'; content: string }>>([]);
@@ -51,7 +51,7 @@ Location: ${lang.profile.contact.address}
 Summary: ${lang.profile.description.join(' ')}
 
 ## WORK EXPERIENCE:
-${lang.experience.items.map(e => `- ${e.role} at ${e.company} (${e.duration}): ${e.description.join(' ')}`).join('\n')}
+${lang.experience.items.map(e => `- ${e.role} at ${e.company} (${e.duration}): ${e.description.join(' ')} Impact: ${(e.impact || []).join(' ')} Learnings: ${(e.learnings || []).join(' ')}`).join('\n')}
 
 ## CORE SKILLS:
 ${lang.skills.items.join(', ')}
@@ -59,6 +59,9 @@ ${lang.skills.items.join(', ')}
 ## CERTIFICATIONS:
 ${lang.skills.badges.map(b => `- ${b.name}`).join('\n')}
 ${lang.skills.certificates.map((c: any) => `- ${c.name} (${c.issuer})`).join('\n')}
+
+## EDUCATION:
+${(lang.education?.items || []).map((e: any) => `- ${e.degree}, ${e.school} (${e.period})`).join('\n')}
 
 ## CONTACT:
 LinkedIn: ${lang.profile.contact.linkedin}

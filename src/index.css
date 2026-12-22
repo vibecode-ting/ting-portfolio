@@ -44,3 +44,22 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
   transition: all 0.2s;
 }
 .chip:hover { color: var(--fg); border-color: var(--accent); }
+
+/* ---- Edit mode ---- */
+.edit-field { outline: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; border-radius: 4px; cursor: text; min-width: 2ch; display: inline-block; }
+.edit-field:focus { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.edit-field:empty::before { content: attr(data-ph); color: var(--muted); opacity: .7; }
+.edit-del { position: absolute; top: 4px; right: 4px; z-index: 5; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 999px; background: #ef4444; color: #fff; }
+.edit-add { display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .8rem; border-radius: .6rem; font-size: .8rem; font-weight: 600; border: 1px dashed var(--accent); color: var(--accent); background: transparent; }
+.edit-add:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.bar-btn { display: inline-flex; align-items: center; gap: .35rem; padding: .45rem .7rem; border-radius: .6rem; font-size: .78rem; color: var(--muted); }
+.bar-btn:hover { background: var(--bg); color: var(--fg); }
+
+/* README rendering */
+.readme { font-size: .9rem; line-height: 1.7; color: var(--muted); }
+.readme h1, .readme h2, .readme h3 { color: var(--fg); font-weight: 700; margin: 1.4em 0 .5em; }
+.readme h1 { font-size: 1.5rem; } .readme h2 { font-size: 1.25rem; } .readme h3 { font-size: 1.05rem; }
+.readme a { color: var(--accent); } .readme ul { list-style: disc; padding-left: 1.4rem; } .readme ol { list-style: decimal; padding-left: 1.4rem; }
+.readme code { background: color-mix(in srgb, var(--accent) 12%, transparent); padding: .1rem .35rem; border-radius: .3rem; font-size: .85em; }
+.readme pre { background: #0b1020; color: #cbd5e1; padding: 1rem; border-radius: .75rem; overflow-x: auto; margin: 1rem 0; } .readme pre code { background: none; padding: 0; }
+.readme img { max-width: 100%; border-radius: .5rem; } .readme table { border-collapse: collapse; } .readme th, .readme td { border: 1px solid var(--card-border); padding: .3rem .6rem; }
